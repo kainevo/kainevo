@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <title>Plant root segmentation</title>
+  <defs>
+    <linearGradient id="sky" x2=".3" y2="1">
+      <stop stop-color="#161735"/><stop offset="1" stop-color="#384268"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="94" height="94" rx="20" fill="url(#sky)"/>
+  <circle cx="46" cy="48" r="34" fill="#303963" stroke="#61638d" stroke-width="1.5"/>
+  <path d="M14 45h63" stroke="#706293" stroke-width="2" stroke-dasharray="3 4"/>
+  <path fill="none" stroke="#ffba84" stroke-linecap="round" stroke-width="3.5" d="M46 44c-3 9 10 13 0 29m1-22c-2 6-14 3-16 13m19-8c3 5 10 3 12 10"/>
+  <path fill="none" stroke="#ffdfaa" stroke-linecap="round" stroke-width="2" d="M37 57l-7-2m15 15-6-7m17-2 4-6"/>
+  <path fill="#57c2b9" d="M45 40C32 42 24 33 23 24q22-2 22 16Z"/>
+  <path fill="#9ee6bf" d="M46 34C46 24 54 15 69 16 66 29 60 35 46 34Z"/>
+  <path d="M46 45c0-11 0-13 12-21M45 41l-12-10" fill="none" stroke="#c1f0be" stroke-width="3" stroke-linecap="round"/>
+  <path d="M76 46h6m-4 7h4m-6 7h6m-4 7h4m-6 7h6" stroke="#ffdaa4" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="46" cy="45" r="3" fill="#fff3ce"/>
+  <circle cx="46" cy="73" r="3" fill="#fff3ce"/>
+</svg>
