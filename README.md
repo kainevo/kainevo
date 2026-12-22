@@ -4,26 +4,32 @@ I’m a software engineer from the Netherlands. I got my start in IT in 2016 and
 
 ### Selected projects
 
-<img align="left" src="assets/network.svg" width="56" alt="">
+<img align="left" src="assets/generated/clearetf.svg" width="56" alt="">
 
-**Minecraft network** &nbsp; `Java` `Minestom` `Velocity`<br>
-In my lobby, you can ride an ender pearl across the map. I also built a friends list that shows who’s online and which server they’re playing on.
+[**ClearETF**](https://kaine.tech/project/?slug=clearetf-making-stock-risk-easier-to-understand-89de7546&lang=en) &nbsp; `XGBoost` `FastAPI` `React`<br>
+I built our team’s NASDAQ-100 risk dashboard and tested the model’s indicators to make sure they never used future prices.
 
-<img align="left" src="assets/roots.svg" width="56" alt="">
+<img align="left" src="assets/generated/emotion.svg" width="56" alt="">
 
-**Measuring plant roots** &nbsp; `Python` `U-Net`<br>
-I use a U-Net to pick out roots in images of seedlings so I can measure their length without tracing each one by hand.
+[**Emotion Classification from Video**](https://kaine.tech/project/?slug=emotion-classification-from-video-d2e27304&lang=en) &nbsp; `PyTorch` `MLflow`<br>
+I set up speech recognition and trained a neural network to label emotions in Dutch TV dialogue, helping editors find scenes by emotion.
 
-<img align="left" src="assets/chat.svg" width="56" alt="">
+<img align="left" src="assets/generated/opv.svg" width="56" alt="">
 
-**Real-time chat** &nbsp; `Flutter` `Dart` `Firebase`<br>
-Sending the first message creates a conversation in Firebase. I added read receipts so you can see when the other person has read your message.
+[**OPV Screening**](https://kaine.tech/project/?slug=opv-screening-machine-learning-voor-organische-zonnecellen-9239b0c1&lang=en) &nbsp; `RDKit` `XGBoost`<br>
+I used molecular structures to predict stability and energy levels, helping narrow down which materials to test for organic solar cells.
 
-### Public code
+[Explore my work on kaine.tech](https://kaine.tech/?lang=en#work)
 
-- [**Crayon**](https://github.com/kainevo/crayon/pull/1) · My fork adds IntelliJ Platform 261 support to a plugin for colour-coding files.
-- [**Cluster**](https://github.com/kainevo/Cluster) · My Discord bot opens a form with `/report` and forwards the details to moderators.
-- [**PlayerUI**](https://github.com/kainevo/PlayerUI) · A Paper plugin that lets players adjust their flight speed with `/flyspeed`.
+### GitHub, in numbers
+
+<img src="assets/generated/stats.svg" width="100%" alt="My contributions, active days, streaks and language breakdown by code size in public repositories, excluding forks.">
+
+### My year in a skyline
+
+<img src="assets/generated/skyline.svg" width="100%" alt="My contribution calendar as a canal skyline. Each building represents a week, from oldest on the left to most recent on the right.">
+
+<sub>Each building represents one week. The more I contributed, the taller it stands. [Updated daily](https://github.com/kainevo/kainevo/actions/workflows/profile.yml) from my GitHub contribution calendar.</sub>
 
 ---
 
