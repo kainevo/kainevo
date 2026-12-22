@@ -1,0 +1,41 @@
+name: Refresh profile artwork
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+      timezone: Europe/Amsterdam
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/profile.mjs'
+      - '.github/workflows/profile.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-artwork
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Render charts and project icons
+        run: node scripts/profile.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Publish changed artwork
+        run: |
+          git add -- assets/generated/{stats,skyline,clearetf,emotion,opv}.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh GitHub profile artwork"
+          git push origin HEAD:main
