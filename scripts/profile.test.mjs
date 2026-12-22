@@ -12,7 +12,7 @@ const repo = (id, login, isInOrganization, isFork = false) => ({
 
 test('merges tokens without double counting, forks or strangers’ repositories', async t => {
   process.env.GITHUB_TOKEN = 'actions'
-  process.env.STATS_TOKENS = 'personal\norg\n'
+  process.env.STATS_TOKENS = 'personal org'
   const used = new Set()
   t.mock.method(globalThis, 'fetch', async (_, { headers, body }) => {
     const token = headers.Authorization.slice(7)
@@ -25,7 +25,7 @@ test('merges tokens without double counting, forks or strangers’ repositories'
       }))
       user = { contributionsCollection: { contributionCalendar: { weeks: [{ contributionDays }] } } }
     } else if (query.includes('repositoriesContributedTo')) {
-      const nodes = [repo('stranger', 'someone', false), repo('org-public', 'acme', true)]
+      const nodes = [null, repo('stranger', 'someone', false), repo('org-public', 'acme', true)]
       if (token === 'org') nodes.push(repo('org-private', 'acme', true))
       user = { page: { nodes, pageInfo: { hasNextPage: false } } }
     } else {
@@ -40,7 +40,7 @@ test('merges tokens without double counting, forks or strangers’ repositories'
   assert.equal(data.total, 365)
 
   used.clear()
-  process.env.STATS_TOKENS = ''
+  process.env.STATS_TOKENS = ' '
   await getData('kainevo', now)
   assert.deepEqual([...used], ['actions'])
 })

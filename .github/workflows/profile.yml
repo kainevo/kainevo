@@ -30,7 +30,7 @@ jobs:
         run: node scripts/profile.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          STATS_TOKENS: ${{ secrets.STATS_TOKENS || secrets.STATS_TOKEN }}
+          STATS_TOKENS: ${{ secrets.STATS_TOKEN }} ${{ secrets.NIXS_STATS_TOKEN }}
 
       - name: Publish changed artwork
         run: |

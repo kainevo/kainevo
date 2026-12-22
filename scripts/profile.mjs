@@ -1,4 +1,4 @@
-// Rebuild the profile artwork. STATS_TOKENS (optional, one token per line) adds private and organization repositories.
+// Rebuild the profile artwork. STATS_TOKENS (optional, separated by whitespace) adds private and organization repositories.
 // Only language totals, a repository count and aggregate calendar counts go into the images, never repository names.
 import { mkdir, writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
@@ -64,7 +64,7 @@ async function getData(login, now) {
             }
           }
         }`, { login, after }, token)
-        for (const repo of page.nodes) {
+        for (const repo of page.nodes.filter(Boolean)) { // null: this token cannot see the repository
           const mine = repo.isInOrganization || repo.owner.login.toLowerCase() === login.toLowerCase()
           if (mine && !repo.isFork) repos.set(repo.id, repo)
         }
