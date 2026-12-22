@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <title>Real-time chat</title>
+  <defs>
+    <linearGradient id="sky" x2=".3" y2="1">
+      <stop stop-color="#161735"/><stop offset="1" stop-color="#61345c"/>
+    </linearGradient>
+    <linearGradient id="bubble" x2=".4" y2="1">
+      <stop stop-color="#fff4bc"/><stop offset="1" stop-color="#ff977c"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="94" height="94" rx="20" fill="url(#sky)"/>
+  <path fill="#77d8cf" d="M29 20h22q13 0 13 13v9q0 12-13 12H36L21 64V52q-6-3-6-12v-7q0-13 14-13Z"/>
+  <path d="M27 33h24m-24 8h13" stroke="#2b5675" stroke-width="4" stroke-linecap="round"/>
+  <path fill="url(#bubble)" stroke="#38234b" stroke-width="3" d="M49 40h21q13 0 13 13v6q0 8-7 11v12L61 72H49q-13 0-13-13v-6q0-13 13-13Z"/>
+  <path fill="none" d="M46 57l6 6 12-14m-5 11 3 3 12-14" stroke="#793b59" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#fff5c3" d="M75 13l1.5 6.5L83 21l-6.5 1.5L75 29l-1.5-6.5L67 21l6.5-1.5zM29 70l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+</svg>
