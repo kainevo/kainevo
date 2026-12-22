@@ -375,22 +375,6 @@
       </g>
     </g>
   </g>
-  <!-- Foreground bridge -->
-  <g>
-    <path d="M-10 279Q195 246 380 280L445 293v24H344Q301 263 249 306l-6 13h-33Q139 223 42 310v22H-10Z" fill="#10112b"/>
-    <path d="M-10 283Q195 250 380 284L445 297" stroke="#55375d" fill="none" stroke-width="3"/>
-    <path d="M-10 278Q195 245 380 279L445 292M-10 267Q195 234 380 268L445 281" fill="none" stroke="#13132f" stroke-width="2"/>
-    <path d="M0 265v12M12 263v12M24 262v12M36 260v12M48 259v12M60 257v12M72 256v12M84 255v12M96 254v12M108 254v12M120 253v12M132 252v12M144 252v12M156 252v12M168 251v12M180 251v12M192 251v12M204 252v12M216 252v12M228 252v12M240 253v12M252 253v12M264 254v12M276 255v12M288 256v12M300 257v12M312 259v12M324 260v12M336 261v12M348 263v12M360 265v12M372 266v12M384 268v12M396 271v12M408 273v12M420 275v12M432 277v12" fill="none" stroke="#13132f" stroke-width="2"/>
-    <path d="M-10 315H42L58 340H-10ZM211 314h32l14 26h-66ZM344 312h103l41 28H317Z" fill="#151535" opacity=".59"/>
-    <path d="M351 318H460M199 320h65M350 324H434M5 319h48M15 325h46" stroke="#413056" stroke-width="2"/>
-    <use xlink:href="#lantern" x="26" y="194" transform="scale(1.4)"/><use xlink:href="#lantern" x="160" y="187" transform="scale(1.4)"/><use xlink:href="#lantern" x="267" y="199" transform="scale(1.4)"/>
-  </g>
-  <path fill="#0c1027" d="M-5 335l80 2 65 3 114 -5 76 -14 22 -6h31v-29l63 7v25l-25 9 -67 13H-5Z"/>
-  <path d="M383 286v24l63 8v-25Z" fill="#191736"/>
-  <path d="M383 286l63 7v3l-63 -8Z" fill="#71405a"/>
-  <path d="M387 284l58 6v3l-58 -6z" fill="#11132d"/>
-  <path d="M379 317l14 -7 49 8M312 335l95 -12" fill="none" stroke="#262343" stroke-width="2"/>
-  <path d="M443 294v-15h4v15zm-59 -6v-21h4v21" fill="#10132f"/>
   <path d="M1000 293L940 315l-26 25h86Z" fill="#0c1027"/>
   <use xlink:href="#lantern" x="490" y="152" transform="scale(2)"/>
 

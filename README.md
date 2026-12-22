@@ -23,7 +23,7 @@ I used molecular structures to predict stability and energy levels, helping narr
 
 ### GitHub, in numbers
 
-<img src="assets/generated/stats.svg" width="100%" alt="My contributions, active days, streaks and language breakdown by code size in public repositories, excluding forks.">
+<img src="assets/generated/stats.svg" width="100%" alt="My contributions, active days, streaks and language breakdown by code size, excluding forks.">
 
 ### My year in a skyline
 

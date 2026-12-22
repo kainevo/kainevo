@@ -1,5 +1,5 @@
-// Rebuild the profile artwork with the repository's built-in Actions token.
-// Only the public language breakdown and aggregate calendar counts go into the images.
+// Rebuild the profile artwork. STATS_TOKENS (optional, one token per line) adds private and organization repositories.
+// Only language totals, a repository count and aggregate calendar counts go into the images, never repository names.
 import { mkdir, writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 
@@ -13,11 +13,11 @@ const daysLabel = n => n === 1 ? '1 day' : n + ' days'
 const escape = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
 
-async function github(query, variables) {
+async function github(query, variables, token = process.env.GITHUB_TOKEN) {
   const result = await fetch('https://api.github.com/graphql', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
       'User-Agent': 'kainevo-profile'
     },
@@ -43,26 +43,36 @@ async function getData(login, now) {
   const weeks = contributionsCollection.contributionCalendar.weeks
   const days = weeks.flatMap(w => w.contributionDays).filter(d => d.date >= start && d.date <= end)
   const activity = summarize(days, start)
-  const repos = []
-  let after = null
-  do {
-    const { repositories } = await github(`query Code($login: String!, $after: String) {
-      user(login: $login) {
-        repositories(privacy: PUBLIC, ownerAffiliations: [OWNER], isFork: false, first: 50, after: $after) {
-          pageInfo { endCursor hasNextPage }
-          nodes {
-            languages(first: 12, orderBy: {field: SIZE, direction: DESC}) {
-              totalSize
-              edges { size node { name } }
+  const repos = new Map()
+  // A fine-grained token covers one owner, so tokens can overlap on public repositories.
+  const tokens = process.env.STATS_TOKENS?.split(/\s+/).filter(Boolean) ?? []
+  for (const token of tokens.length ? tokens : [process.env.GITHUB_TOKEN]) {
+    for (const source of ['repositories(ownerAffiliations: [OWNER]', 'repositoriesContributedTo(contributionTypes: [COMMIT]']) {
+      let after = null
+      do {
+        const { page } = await github(`query Code($login: String!, $after: String) {
+          user(login: $login) {
+            page: ${source}, first: 50, after: $after) {
+              pageInfo { endCursor hasNextPage }
+              nodes {
+                id isFork isInOrganization owner { login }
+                languages(first: 12, orderBy: {field: SIZE, direction: DESC}) {
+                  totalSize
+                  edges { size node { name } }
+                }
+              }
             }
           }
+        }`, { login, after }, token)
+        for (const repo of page.nodes) {
+          const mine = repo.isInOrganization || repo.owner.login.toLowerCase() === login.toLowerCase()
+          if (mine && !repo.isFork) repos.set(repo.id, repo)
         }
-      }
-    }`, { login, after })
-    repos.push(...repositories.nodes)
-    after = repositories.pageInfo.hasNextPage ? repositories.pageInfo.endCursor : null
-  } while (after)
-  return { ...activity, ...languageMix(repos) }
+        after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null
+      } while (after)
+    }
+  }
+  return { ...activity, ...languageMix([...repos.values()]) }
 }
 
 function summarize(days, start) {
@@ -133,7 +143,7 @@ function stats({ total, active, peak, weeks, streak, best, mix, repos }) {
       <text x="158" text-anchor="end" font-size="15" fill="#d0c9e6">${percent}</text>
     </g>`
   }).join('\n')
-  const description = `${format(total)} contributions in 365 days, ${active} active days, ${count} active weeks. Current streak ${daysLabel(streak)}, longest ${daysLabel(best)}. Languages by bytes in ${repos} public non-fork repositories.`
+  const description = `${format(total)} contributions in 365 days, ${active} active days, ${count} active weeks. Current streak ${daysLabel(streak)}, longest ${daysLabel(best)}. Languages by bytes in ${repos} non-fork repositories.`
   return svg(900, 238, description, `<defs>
   <linearGradient id="night" x2="1" y2=".6"><stop stop-color="#111732"/><stop offset="1" stop-color="#292048"/></linearGradient>
   <linearGradient id="ring" x2=".8" y2="1"><stop stop-color="#ffe2a9"/><stop offset="1" stop-color="#ff8577"/></linearGradient>
@@ -166,7 +176,7 @@ function stats({ total, active, peak, weeks, streak, best, mix, repos }) {
   </g>
   <g transform="translate(533 0)">
     <text y="42" fill="#ffca99" font-size="19" font-weight="600">Languages by code size</text>
-    <text y="68" font-size="16" fill="#cec9e4">${repos} public repositories, excluding forks</text>
+    <text y="68" font-size="16" fill="#cec9e4">${repos} repositories, excluding forks</text>
     <g transform="translate(0 90)" clip-path="url(#bar)">${bar}</g>
     ${legend || '<text y="150" font-size="17">No language data available</text>'}
   </g>
@@ -281,5 +291,5 @@ async function build() {
   console.log(`Generated ${data.weeks.length} weeks from ${data.start} through ${data.end}`)
 }
 
-export { summarize, languageMix, stats, skyline, projectIcons }
+export { getData, summarize, languageMix, stats, skyline, projectIcons }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await build()
