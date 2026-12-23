@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="238" viewBox="0 0 900 238" role="img">
-<title>73 contributions in 365 days, 21 active days, 13 active weeks. Current streak 7 days, longest 7 days. Languages by bytes in 20 non-fork repositories.</title>
+<title>76 contributions in 365 days, 22 active days, 13 active weeks. Current streak 8 days, longest 8 days. Languages by bytes in 20 non-fork repositories.</title>
 <style>text{font-family:'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
 <defs>
   <linearGradient id="night" x2="1" y2=".6"><stop stop-color="#111732"/><stop offset="1" stop-color="#292048"/></linearGradient>
@@ -17,10 +17,10 @@
 <g fill="#fff7ec">
   <g transform="translate(30 0)">
     <text y="42" font-size="19" font-weight="600" fill="#ffca99">Last 365 days</text>
-    <text y="89" font-size="40" font-weight="700" letter-spacing="-1">73</text>
+    <text y="89" font-size="40" font-weight="700" letter-spacing="-1">76</text>
     <text y="112" font-size="17" fill="#cec9e4">Contributions</text>
     <g transform="translate(0 146)" font-size="17">
-      <text fill="#cec9e4">Active days</text><text x="205" font-weight="600" text-anchor="end">21</text>
+      <text fill="#cec9e4">Active days</text><text x="205" font-weight="600" text-anchor="end">22</text>
     </g>
 <g transform="translate(0 176)" font-size="17">
       <text fill="#cec9e4">Active weeks</text><text x="205" font-weight="600" text-anchor="end">13</text>
@@ -33,23 +33,23 @@
     <text y="42" font-size="19" font-weight="600" fill="#ffca99">Current streak</text>
     <circle cy="118" r="54" fill="none" stroke="#3b365b" stroke-width="9"/>
     <circle class="progress" cx="0" cy="118" r="54" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="339.29 340" transform="rotate(-90 0 118)"/>
-    <text y="124" font-size="39" font-weight="700">7</text>
+    <text y="124" font-size="39" font-weight="700">8</text>
     <text y="147" font-size="16" fill="#cec9e4">days</text>
-    <text y="206" font-size="17" fill="#cec9e4">Longest <tspan fill="#fff7ec" font-weight="600">7 days</tspan></text>
+    <text y="206" font-size="17" fill="#cec9e4">Longest <tspan fill="#fff7ec" font-weight="600">8 days</tspan></text>
   </g>
   <g transform="translate(533 0)">
     <text y="42" fill="#ffca99" font-size="19" font-weight="600">Languages by code size</text>
     <text y="68" font-size="16" fill="#cec9e4">20 repositories, excluding forks</text>
-    <g transform="translate(0 90)" clip-path="url(#bar)"><rect x="0.00" width="177.65" height="13" fill="#ffb478"/><rect x="177.65" width="97.29" height="13" fill="#7fe1cd"/><rect x="274.94" width="13.40" height="13" fill="#beabff"/><rect x="288.34" width="9.45" height="13" fill="#fc85a0"/><rect x="297.79" width="9.17" height="13" fill="#8cbeff"/><rect x="306.96" width="27.04" height="13" fill="#9895b2"/></g>
+    <g transform="translate(0 90)" clip-path="url(#bar)"><rect x="0.00" width="164.73" height="13" fill="#ffb478"/><rect x="164.73" width="114.50" height="13" fill="#7fe1cd"/><rect x="279.23" width="12.42" height="13" fill="#beabff"/><rect x="291.65" width="8.77" height="13" fill="#fc85a0"/><rect x="300.41" width="8.51" height="13" fill="#8cbeff"/><rect x="308.93" width="25.07" height="13" fill="#9895b2"/></g>
     <g transform="translate(0 140)">
       <circle cx="6" cy="-6" r="5" fill="#ffb478"/>
       <text x="19" font-size="16">Java</text>
-      <text x="158" text-anchor="end" font-size="15" fill="#d0c9e6">53%</text>
+      <text x="158" text-anchor="end" font-size="15" fill="#d0c9e6">49%</text>
     </g>
 <g transform="translate(176 140)">
       <circle cx="6" cy="-6" r="5" fill="#7fe1cd"/>
       <text x="19" font-size="16">Dart</text>
-      <text x="158" text-anchor="end" font-size="15" fill="#d0c9e6">29%</text>
+      <text x="158" text-anchor="end" font-size="15" fill="#d0c9e6">34%</text>
     </g>
 <g transform="translate(0 173)">
       <circle cx="6" cy="-6" r="5" fill="#beabff"/>
