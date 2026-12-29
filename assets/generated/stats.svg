@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="238" viewBox="0 0 900 238" role="img">
-<title>77 contributions in 365 days, 23 active days, 13 active weeks. Current streak 0 days, longest 9 days. Languages by bytes in 20 non-fork repositories.</title>
+<title>79 contributions in 365 days, 24 active days, 14 active weeks. Current streak 1 day, longest 9 days. Languages by bytes in 20 non-fork repositories.</title>
 <style>text{font-family:'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
 <defs>
   <linearGradient id="night" x2="1" y2=".6"><stop stop-color="#111732"/><stop offset="1" stop-color="#292048"/></linearGradient>
@@ -17,13 +17,13 @@
 <g fill="#fff7ec">
   <g transform="translate(30 0)">
     <text y="42" font-size="19" font-weight="600" fill="#ffca99">Last 365 days</text>
-    <text y="89" font-size="40" font-weight="700" letter-spacing="-1">77</text>
+    <text y="89" font-size="40" font-weight="700" letter-spacing="-1">79</text>
     <text y="112" font-size="17" fill="#cec9e4">Contributions</text>
     <g transform="translate(0 146)" font-size="17">
-      <text fill="#cec9e4">Active days</text><text x="205" font-weight="600" text-anchor="end">23</text>
+      <text fill="#cec9e4">Active days</text><text x="205" font-weight="600" text-anchor="end">24</text>
     </g>
 <g transform="translate(0 176)" font-size="17">
-      <text fill="#cec9e4">Active weeks</text><text x="205" font-weight="600" text-anchor="end">13</text>
+      <text fill="#cec9e4">Active weeks</text><text x="205" font-weight="600" text-anchor="end">14</text>
     </g>
 <g transform="translate(0 206)" font-size="17">
       <text fill="#cec9e4">Best day</text><text x="205" font-weight="600" text-anchor="end">11</text>
@@ -32,9 +32,9 @@
   <g transform="translate(382 0)" text-anchor="middle">
     <text y="42" font-size="19" font-weight="600" fill="#ffca99">Current streak</text>
     <circle cy="118" r="54" fill="none" stroke="#3b365b" stroke-width="9"/>
-    
-    <text y="124" font-size="39" font-weight="700">0</text>
-    <text y="147" font-size="16" fill="#cec9e4">days</text>
+    <circle class="progress" cx="0" cy="118" r="54" fill="none" stroke="url(#ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="37.70 340" transform="rotate(-90 0 118)"/>
+    <text y="124" font-size="39" font-weight="700">1</text>
+    <text y="147" font-size="16" fill="#cec9e4">day</text>
     <text y="206" font-size="17" fill="#cec9e4">Longest <tspan fill="#fff7ec" font-weight="600">9 days</tspan></text>
   </g>
   <g transform="translate(533 0)">
